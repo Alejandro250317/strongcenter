@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strong Center · Puebla</title>
+<style>
+:root{--ink:#f4f4f6;--soft:#a9adba;--bg:#0c0d10;--card:#16181e;--line:#262a33;--red:#e11d48;--yellow:#facc15}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.note{background:#fff3c4;color:#3d3300;font-size:13px;text-align:center;padding:8px 16px}
+header{padding:64px max(5vw,16px) 56px;text-align:center;background:radial-gradient(circle at 50% 0%,#2a0f18,var(--bg) 70%)}
+.tag{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+header h1{margin:0 0 10px;font-size:clamp(40px,8vw,72px);line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+header p{margin:0 auto;max-width:34em;color:var(--soft);font-size:17px}
+.stars{margin:18px 0 26px;font-weight:700}
+.stars i{font-style:normal;color:var(--yellow);letter-spacing:2px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;text-decoration:none;font-weight:800}
+.b1{background:var(--red);color:#fff}
+.b2{border:2px solid var(--ink);color:var(--ink)}
+section{padding:48px max(5vw,16px);max-width:1040px;margin:0 auto}
+h2{font-size:clamp(26px,4vw,36px);margin:0 0 18px;text-transform:uppercase;font-weight:900;line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--soft)}
+.hours{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.hours li:last-child{border-bottom:0}
+.hours b{white-space:nowrap}
+.addr{font-size:18px;margin:0 0 18px;color:var(--soft)}
+.alt{background:#111319;max-width:none}
+.alt>div{max-width:1040px;margin:0 auto}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:32px 16px 40px}
+footer a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="note">Sitio de muestra creado para Strong Center. No es la página oficial del negocio.</div>
+
+<header>
+  <div class="tag">Gimnasio en Puebla</div>
+  <h1>Strong Center</h1>
+  <p>Entrena a tu ritmo con un ambiente cómodo, regaderas y baños limpios. Ven a conocer el gimnasio sin compromiso.</p>
+  <div class="stars"><i>★★★★★</i> 4.6 · 353 opiniones en Google</div>
+  <div class="btns">
+    <a class="btn b1" href="https://wa.me/522221345802?text=Hola%2C%20quiero%20informes%20del%20gimnasio">Escríbenos por WhatsApp</a>
+    <a class="btn b2" href="tel:+522221345802">Llamar 222 134 5802</a>
+  </div>
+</header>
+
+<section>
+  <h2>Por qué entrenar aquí</h2>
+  <div class="grid">
+    <div class="card"><h3>Fuerza y cardio</h3><p>Área de pesas y equipo de cardio para hacer tu rutina completa.</p></div>
+    <div class="card"><h3>Regaderas y baños</h3><p>Baños y regaderas disponibles para que te cambies y te vayas cómodo.</p></div>
+    <div class="card"><h3>Fácil de llegar</h3><p>Estacionamiento con cajón accesible, en Av 25 Pte, Insurgentes.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div>
+    <h2>Horario</h2>
+    <ul class="hours" id="hrs"></ul>
+  </div>
+</section>
+
+<section>
+  <h2>Cómo llegar</h2>
+  <p class="addr">Av 25 Pte 707-C, Insurgentes Centro, 72420 Puebla, Pue.</p>
+  <div class="btns" style="justify-content:flex-start">
+    <a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=Strong+Center+Av+25+Pte+707-C+Puebla">Abrir en Google Maps</a>
+    <a class="btn b2" href="https://instagram.com/strongcenterpuebla/">Ver Instagram</a>
+  </div>
+</section>
+
+<footer>
+  © Strong Center · Puebla · Sitio de muestra
+</footer>
+
+<script>
+{
+  const days=[["Lunes","6:30 – 22:00"],["Martes","6:30 – 22:00"],["Miércoles","6:30 – 22:00"],["Jueves","6:30 – 22:00"],["Viernes","6:30 – 22:00"],["Sábado","8:00 – 16:00"],["Domingo","Consultar por WhatsApp"]];
+  const t=(new Date().getDay()+6)%7;
+  document.getElementById('hrs').innerHTML=days.map((d,i)=>`<li style="${i===t?'color:#e11d48;font-weight:700':''}"><span>${d[0]}${i===t?' · hoy':''}</span><b>${d[1]}</b></li>`).join('');
+}
+</script>
+</body>
+</html>
